@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Ejemplo — Unidades CSS y Transiciones</title>
+<style>
+
+/* ── RESET ─────────────────────────────────────────── */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  }
+
+/* ── BASE ──────────────────────────────────────────── */
+html { font-size: 16px; } /* 1rem = 16px */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #F5F5F5;
+  color: #222222;
+  line-height: 1.6;
+}
+
+/* ── HEADER ────────────────────────────────────────── */
+header {
+  background-color: #1A1A2E;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.25rem; /* rem — escala con el html */
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+nav { display: flex; gap: 1.5rem; }
+
+nav a {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+  /* TRANSICIÓN: el borde aparece suavemente */
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+nav a:hover {
+  color: #FFFFFF;
+  border-color: #E94560;
+}
+
+/* ── SECCIÓN 1 — HERO con vh ───────────────────────── */
+.hero {
+  /* vh — ocupa TODA la altura de la ventana */
+  min-height: 100vh;
+  background-color: #1A1A2E;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero h1 {
+  /* clamp — fuente fluida entre 2rem y 4rem */
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2.5vw, 1.25rem); /* clamp */
+  color: #94A3B8;
+  max-width: 560px;
+  margin-bottom: 2rem;
+}
+
+.hero .etiqueta {
+  font-size: 0.75rem; /* rem */
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #E94560;
+  margin-bottom: 1rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.875rem 2rem; /* em en padding */
+  background-color: #E94560;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  /* TRANSICIÓN: background y transform animados */
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.boton:hover {
+  background-color: #C0304A;
+  transform: translateY(-3px);
+}
+
+/* ── SECCIÓN 2 — UNIDADES comparativo ──────────────── */
+.seccion {
+  padding: 5rem 2rem; /* rem */
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.seccion h2 {
+  font-size: 2rem; /* rem */
+  margin-bottom: 0.5rem;
+  color: #1A1A2E;
+}
+
+.seccion .subtitulo {
+  font-size: 1rem;
+  color: #64748B;
+  margin-bottom: 3rem;
+}
+
+/* Cuadrícula de demos */
+.demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.demo-card {
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E2E8F0;
+  /* TRANSICIÓN: sube al hacer hover */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.demo-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+}
+
+.demo-card-header {
+  padding: 0.875rem 1.25rem;
+  background-color: #1A1A2E;
+  color: #FFFFFF;
+  font-size: 0.875rem; /* rem */
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.demo-card-badge {
+  background-color: #E94560;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: 'Courier New', monospace;
+}
+
+.demo-card-body { padding: 1.25rem; }
+
+.demo-card-body code {
+  display: block;
+  background-color: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  color: #334155;
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.demo-card-body p {
+  font-size: 0.9rem;
+  color: #64748B;
+  line-height: 1.6;
+}
+
+/* Demo visual de escalas */
+.escala-rem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.escala-rem span {
+  background-color: #E94560;
+  color: white;
+  border-radius: 3px;
+  display: inline-block;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* Demo de vh */
+.demo-vh {
+  background-color: #1A1A2E;
+  height: 80px; /* representa 100vh en miniatura */
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #94A3B8;
+  font-size: 0.8rem;
+  margin-bottom: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.demo-vh::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #E94560 0%, transparent 60%);
+  opacity: 0.2;
+}
+.demo-vh span { position: relative; z-index: 1; }
+
+/* Demo de clamp */
+.demo-clamp-texto {
+  font-size: clamp(1rem, 3vw, 2rem);
+  color: #1A1A2E;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  transition: font-size 0.1s;
+}
+
+/* ── SECCIÓN 3 — TRANSICIONES comparativo ──────────── */
+.seccion-oscura {
+  background-color: #1A1A2E;
+  padding: 5rem 2rem;
+}
+.seccion-oscura .seccion { max-width: 1100px; margin: 0 auto; padding: 0; }
+.seccion-oscura h2 { color: #FFFFFF; }
+.seccion-oscura .subtitulo { color: #64748B; }
+
+.grid-transiciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* SIN transición */
+.btn-sin {
+  width: 100%;
+  padding: 1rem;
+  background-color: #334155;
+  color: #CBD5E1;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  /* SIN transition */
+}
+.btn-sin:hover { background-color: #E94560; color: white; }
+
+/* CON transición — background */
+.btn-bg {
+  width: 100%;
+  padding: 1rem;
+  background-color: #334155;
+  color: #CBD5E1;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.btn-bg:hover { background-color: #E94560; color: white; }
+
+/* CON transición — transform */
+.btn-sube {
+  width: 100%;
+  padding: 1rem;
+  background-color: #334155;
+  color: #CBD5E1;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn-sube:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* CON transición — scale */
+.btn-scale {
+  width: 100%;
+  padding: 1rem;
+  background-color: #334155;
+  color: #CBD5E1;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: block;
+  text-align: center;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.btn-scale:hover {
+  transform: scale(1.08);
+  background-color: #10B981;
+  color: #0F1923;
+}
+
+/* ease */
+.btn-ease {
+  width: 100%; padding: 1rem; background-color: #334155; color: #CBD5E1;
+  border: none; border-radius: 6px; font-size: 0.9rem; cursor: pointer;
+  display: block; text-align: center;
+  transition: transform 0.6s ease, background-color 0.6s ease;
+}
+.btn-ease:hover { transform: translateX(40px); background-color: #A855F7; color: white; }
+
+/* linear */
+.btn-linear {
+  width: 100%; padding: 1rem; background-color: #334155; color: #CBD5E1;
+  border: none; border-radius: 6px; font-size: 0.9rem; cursor: pointer;
+  display: block; text-align: center;
+  transition: transform 0.6s linear, background-color 0.6s linear;
+}
+.btn-linear:hover { transform: translateX(40px); background-color: #3B82F6; color: white; }
+
+/* ease-in */
+.btn-easein {
+  width: 100%; padding: 1rem; background-color: #334155; color: #CBD5E1;
+  border: none; border-radius: 6px; font-size: 0.9rem; cursor: pointer;
+  display: block; text-align: center;
+  transition: transform 0.6s ease-in, background-color 0.6s ease-in;
+}
+.btn-easein:hover { transform: translateX(40px); background-color: #F59E0B; color: #0F1923; }
+
+/* ease-out */
+.btn-easeout {
+  width: 100%; padding: 1rem; background-color: #334155; color: #CBD5E1;
+  border: none; border-radius: 6px; font-size: 0.9rem; cursor: pointer;
+  display: block; text-align: center;
+  transition: transform 0.6s ease-out, background-color 0.6s ease-out;
+}
+.btn-easeout:hover { transform: translateX(40px); background-color: #10B981; color: #0F1923; }
+
+.trans-grupo {
+  background-color: #162230;
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+.trans-grupo .etiqueta-trans {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #64748B;
+  margin-bottom: 0.75rem;
+  font-family: 'Courier New', monospace;
+}
+.trans-grupo p {
+  font-size: 0.8rem;
+  color: #475569;
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+
+/* ── SECCIÓN 4 — Tarjetas con todos los efectos ────── */
+.seccion-tarjetas {
+  padding: 5rem 2rem;
+  background-color: #F8FAFC;
+}
+.seccion-tarjetas .seccion { padding: 0; }
+
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.tarjeta {
+  flex: 1 1 280px;
+  background-color: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  /* TRANSICIÓN: elevación al hover */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tarjeta:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+}
+
+.tarjeta-img {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  /* TRANSICIÓN: la imagen se agranda al hover de la tarjeta */
+  transition: transform 0.4s ease;
+}
+.tarjeta:hover .tarjeta-img { transform: scale(1.08); }
+
+.tarjeta-body { padding: 1.25rem; flex: 1; }
+
+.tarjeta-body h3 {
+  font-size: 1.1rem; /* rem */
+  margin-bottom: 0.5rem;
+  color: #1A1A2E;
+}
+
+.tarjeta-body p {
+  font-size: 0.9rem;
+  color: #64748B;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.tarjeta-footer { padding: 1rem 1.25rem; border-top: 1px solid #F1F5F9; }
+
+.tarjeta-link {
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #E94560;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  /* TRANSICIÓN: el link se mueve al hacer hover */
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+.tarjeta-link:hover { gap: 10px; color: #C0304A; }
+
+/* ── SECCIÓN 5 — Formulario con transiciones ────────── */
+.seccion-form {
+  padding: 5rem 2rem;
+  background-color: #FFFFFF;
+}
+
+.formulario {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.formulario h2 {
+  font-size: 2rem;
+  color: #1A1A2E;
+  margin-bottom: 0.5rem;
+}
+.formulario p.sub {
+  font-size: 1rem;
+  color: #64748B;
+  margin-bottom: 2rem;
+}
+
+.campo { margin-bottom: 1.25rem; }
+
+.campo label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: bold;
+  color: #1A1A2E;
+  margin-bottom: 0.375rem;
+}
+
+.campo input,
+.campo textarea,
+.campo select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 2px solid #E2E8F0;
+  border-radius: 6px;
+  background-color: #F8FAFC;
+  color: #1A1A2E;
+  outline: none;
+  /* TRANSICIÓN: el borde y la sombra se animan al hacer foco */
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+.campo input:focus,
+.campo textarea:focus,
+.campo select:focus {
+  border-color: #E94560;
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.12);
+}
+
+.campo textarea { resize: vertical; min-height: 120px; }
+
+.boton-form {
+  width: 100%;
+  padding: 1rem;
+  background-color: #1A1A2E;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.boton-form:hover {
+  background-color: #E94560;
+  transform: translateY(-2px);
+}
+.boton-form:active {
+  transform: translateY(0);
+}
+
+/* ── FOOTER ─────────────────────────────────────────── */
+footer {
+  background-color: #0F1923;
+  padding: 3rem 2rem;
+  text-align: center;
+  color: #475569;
+  font-size: 0.875rem;
+}
+footer strong { color: #CBD5E1; }
+
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">MiSitio</div>
+  <nav>
+    <a href="#unidades">Unidades</a>
+    <a href="#transiciones">Transiciones</a>
+    <a href="#tarjetas">Tarjetas</a>
+    <a href="#formulario">Formulario</a>
+  </nav>
+</header>
+
+<!-- HERO — min-height: 100vh -->
+<section class="hero" id="inicio">
+  <p class="etiqueta">Unidades CSS + Transiciones</p>
+  <h1>Pasá el mouse<br>por todo</h1>
+  <p>Cada elemento en esta página usa unidades CSS modernas y transiciones. El código está en los comentarios del CSS — abrí DevTools para verlo.</p>
+  <a href="#unidades" class="boton">
+    Ver ejemplos
+  </a>
+</section>
+
+<!-- SECCIÓN UNIDADES -->
+<section class="seccion" id="unidades">
+  <h2>Unidades CSS</h2>
+  <p class="subtitulo">Cada demo muestra cómo funciona una unidad distinta.</p>
+
+  <div class="demos">
+
+    <!-- px -->
+    <div class="demo-card">
+      <div class="demo-card-header">
+        px — absoluto
+        <span class="demo-card-badge">px</span>
+      </div>
+      <div class="demo-card-body">
+        <code>font-size: 12px;
+font-size: 16px;
+font-size: 24px;
+font-size: 32px;</code>
+        <div class="escala-rem">
+          <span style="font-size:12px">Texto en 12px — tamaño fijo</span>
+          <span style="font-size:16px">Texto en 16px — tamaño fijo</span>
+          <span style="font-size:24px">Texto en 24px — tamaño fijo</span>
+        </div>
+        <p>No cambia con nada. Ideal para bordes y sombras.</p>
+      </div>
+    </div>
+
+    <!-- rem -->
+    <div class="demo-card">
+      <div class="demo-card-header">
+        rem — relativo al html
+        <span class="demo-card-badge">rem</span>
+      </div>
+      <div class="demo-card-body">
+        <code>html { font-size: 16px; }
+h1 { font-size: 2rem; }    /* 32px */
+h2 { font-size: 1.5rem; }  /* 24px */
+p  { font-size: 1rem; }    /* 16px */</code>
+        <div class="escala-rem">
+          <span style="font-size:0.75rem">0.75rem = 12px</span>
+          <span style="font-size:1rem">1rem = 16px</span>
+          <span style="font-size:1.5rem">1.5rem = 24px</span>
+          <span style="font-size:2rem">2rem = 32px</span>
+        </div>
+        <p>Escala con las preferencias del usuario en el navegador.</p>
+      </div>
+    </div>
+
+    <!-- vh -->
+    <div class="demo-card">
+      <div class="demo-card-header">
+        vh — relativo a la ventana
+        <span class="demo-card-badge">vh</span>
+      </div>
+      <div class="demo-card-body">
+        <code>.hero {
+  min-height: 100vh;
+}
+/* La sección de arriba ocupa
+   toda la altura de tu pantalla */</code>
+        <div class="demo-vh">
+          <span>↑ La primera sección usa 100vh ↑</span>
+        </div>
+        <p>1vh = 1% del alto de la ventana. 100vh = toda la pantalla.</p>
+      </div>
+    </div>
+
+    <!-- vw -->
+    <div class="demo-card">
+      <div class="demo-card-header">
+        vw — ancho de la ventana
+        <span class="demo-card-badge">vw</span>
+      </div>
+      <div class="demo-card-body">
+        <code>.titulo {
+  font-size: 5vw;
+  /* crece con la ventana */
+}</code>
+        <p style="font-size:5vw;font-weight:bold;color:#1A1A2E;margin:12px 0;line-height:1.2">5vw</p>
+        <p>1vw = 1% del ancho de la ventana. Redimensioná la ventana para ver cómo cambia el texto de arriba.</p>
+      </div>
+    </div>
+
+    <!-- clamp -->
+    <div class="demo-card">
+      <div class="demo-card-header">
+        clamp() — fluido con límites
+        <span class="demo-card-badge">clamp()</span>
+      </div>
+      <div class="demo-card-body">
+        <code>font-size: clamp(
+  1rem,    /* mínimo */
+  3vw,     /* preferido */
+  2.5rem   /* máximo */
+);</code>
+        <p class="demo-clamp-texto">Este texto usa clamp()</p>
+        <p>Redimensioná la ventana — el texto crece y decrece solo, siempre entre 1rem y 2.5rem.</p>
+      </div>
+    </div>
+
+    <!-- em -->
+    <div class="demo-card">
+      <div class="demo-card-header">
+        em — relativo al padre
+        <span class="demo-card-badge">em</span>
+      </div>
+      <div class="demo-card-body">
+        <code>.padre { font-size: 20px; }
+.hijo  { font-size: 1.5em; }
+/* 1.5 × 20px = 30px */</code>
+        <div style="font-size:20px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:4px;padding:12px;margin:12px 0;color:#334155">
+          <span style="font-size:1em">1em = 20px (igual al padre)</span><br>
+          <span style="font-size:1.5em">1.5em = 30px</span><br>
+          <span style="font-size:0.75em">0.75em = 15px</span>
+        </div>
+        <p>Útil para padding de botones que escalan con su propio texto.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECCIÓN TRANSICIONES -->
+<section class="seccion-oscura" id="transiciones">
+  <div class="seccion">
+    <h2>Transiciones CSS</h2>
+    <p class="subtitulo">Pasá el mouse por cada botón y observá la diferencia.</p>
+
+    <div class="grid-transiciones">
+
+      <!-- Sin transición -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">sin transition</div>
+        <button class="btn-sin">Hover acá</button>
+        <p>El cambio es instantáneo y abrupto.</p>
+      </div>
+
+      <!-- Con transición — color -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">transition: background-color 0.3s ease</div>
+        <button class="btn-bg">Hover acá</button>
+        <p>El color cambia suavemente en 0.3 segundos.</p>
+      </div>
+
+      <!-- Con transición — sube -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">transition: transform 0.3s ease</div>
+        <button class="btn-sube">Hover acá</button>
+        <p>El elemento sube con translateY(-6px).</p>
+      </div>
+
+      <!-- Con transición — scale -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">transition: transform + background 0.3s ease</div>
+        <button class="btn-scale">Hover acá</button>
+        <p>El elemento crece con scale(1.08) y cambia de color.</p>
+      </div>
+
+      <!-- ease -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">timing: ease</div>
+        <button class="btn-ease">ease — arranca rápido, frena suave</button>
+        <p>El más natural. Imita el movimiento físico.</p>
+      </div>
+
+      <!-- linear -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">timing: linear</div>
+        <button class="btn-linear">linear — velocidad constante</button>
+        <p>Mecánico. Útil para rotaciones continuas.</p>
+      </div>
+
+      <!-- ease-in -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">timing: ease-in</div>
+        <button class="btn-easein">ease-in — arranca lento</button>
+        <p>Como algo que cae o entra desde afuera.</p>
+      </div>
+
+      <!-- ease-out -->
+      <div class="trans-grupo">
+        <div class="etiqueta-trans">timing: ease-out</div>
+        <button class="btn-easeout">ease-out — frena suave</button>
+        <p>Ideal para elementos que entran a la pantalla.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN TARJETAS -->
+<section class="seccion-tarjetas" id="tarjetas">
+  <div class="seccion">
+    <h2>Combinando todo</h2>
+    <p class="subtitulo">Tarjetas con rem, vh implícito, y múltiples transiciones.</p>
+    <div class="tarjetas">
+
+      <div class="tarjeta">
+        <div class="tarjeta-img" style="background-color:#FFF1F2">🎨</div>
+        <div class="tarjeta-body">
+          <h3>Diseño web</h3>
+          <p>La tarjeta sube con translateY. El emoji se agranda con scale. El link se desplaza con gap animado.</p>
+        </div>
+        <div class="tarjeta-footer">
+          <a href="#" class="tarjeta-link">Ver más →</a>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-img" style="background-color:#F0FDF4">⚡</div>
+        <div class="tarjeta-body">
+          <h3>Rendimiento</h3>
+          <p>transform y opacity son las propiedades más baratas de animar — el navegador las maneja en la GPU.</p>
+        </div>
+        <div class="tarjeta-footer">
+          <a href="#" class="tarjeta-link">Ver más →</a>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-img" style="background-color:#EFF6FF">📱</div>
+        <div class="tarjeta-body">
+          <h3>Responsivo</h3>
+          <p>flex: 1 1 280px hace que las tarjetas se reorganicen solas al cambiar el ancho sin media queries.</p>
+        </div>
+        <div class="tarjeta-footer">
+          <a href="#" class="tarjeta-link">Ver más →</a>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="tarjeta-img" style="background-color:#FAF5FF">🔤</div>
+        <div class="tarjeta-body">
+          <h3>Tipografía</h3>
+          <p>Los títulos usan rem para escalar con las preferencias del navegador. El párrafo usa 0.9rem.</p>
+        </div>
+        <div class="tarjeta-footer">
+          <a href="#" class="tarjeta-link">Ver más →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECCIÓN FORMULARIO -->
+<section class="seccion-form" id="formulario">
+  <div class="formulario">
+    <h2>Formulario con foco animado</h2>
+    <p class="sub">Hacé click en cualquier campo — el borde y la sombra se animan con transition.</p>
+
+    <form action="" method="GET">
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez" required>
+      </div>
+      <div class="campo">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="Ej: juan@mail.com" required>
+      </div>
+      <div class="campo">
+        <label for="motivo">Motivo</label>
+        <select id="motivo" name="motivo">
+          <option value="">— Elegí una opción —</option>
+          <option value="consulta">Consulta general</option>
+          <option value="presupuesto">Presupuesto</option>
+          <option value="soporte">Soporte</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Escribí tu mensaje..."></textarea>
+      </div>
+      <button type="submit" class="boton-form">Enviar mensaje</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Ejemplo — Unidades CSS y Transiciones</strong><br>
+  Programación Full Stack · 3° BT · Abrí DevTools (F12) para ver el CSS completo
+</footer>
+
+
+
+</body>
+</html>

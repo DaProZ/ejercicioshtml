@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab Grid</title>
+  <style>
+    /* Solo estilos de presentación - no los tocar */
+    body { font-family: Arial, sans-serif; padding: 24px; background: #f5f5f5; }
+    .desafio { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 32px; }
+    .desafio h2 { font-size: 16px; margin-bottom: 6px; }
+    .desafio p { font-size: 14px; color: #555; margin-bottom: 4px; }
+    .pista { font-size: 13px; color: #888; font-style: italic; margin-top: 8px; }
+    .zona { margin-top: 16px; background: #f0f0f0; padding: 12px; border-radius: 4px; }
+
+    /* Estilos de las celdas — no tocar */
+    .celda { padding: 20px; border-radius: 4px; font-weight: bold; text-align: center; min-height: 60px; display: flex; align-items: center; justify-content: center; }
+    .verde  { background: #10B981; color: #fff; }
+    .azul   { background: #3B82F6; color: #fff; }
+    .purp   { background: #A855F7; color: #fff; }
+    .coral  { background: #F43F5E; color: #fff; }
+    .amber  { background: #F59E0B; color: #1a1a1a; }
+    .cyan   { background: #06B6D4; color: #1a1a1a; }
+    .gris   { background: #64748B; color: #fff; }
+    .oscuro { background: #1E3A5F; color: #93C5FD; }
+    .neutro { background: #334155; color: #CBD5E1; }
+
+    /*TU CSS VA ACÁ ABAJO */
+
+    #d1 { }
+
+    #d2 { }
+
+    #d3 { }
+    #d3-banner { }
+
+    #d4 { }
+
+    #d5 { }
+    #d5-header  { grid-area: header;  }
+    #d5-sidebar { grid-area: sidebar; }
+    #d5-main    { grid-area: main;    }
+    #d5-footer  { grid-area: footer;  }
+
+    #d6 { }
+    #d6-ancho { }
+    #d6-alto  { }
+
+    #bonus { }
+    #bonus .celda { }
+
+  </style>
+</head>
+<body>
+
+<h1>Laboratorio — Grid</h1>
+<p>Escribí el CSS en la sección marcada arriba. No cambies el HTML.</p>
+
+<!-- DESAFÍO 1 -->
+<div class="desafio">
+  <h2>1 — Tres columnas iguales</h2>
+  <p>Seis celdas en 3 columnas iguales. Gap de 16px.</p>
+  <p class="pista">Pista: la unidad fr divide el espacio en fracciones. repeat(3, 1fr) = tres partes iguales.</p>
+  <div class="zona" id="d1">
+    <div class="celda verde">1</div>
+    <div class="celda azul">2</div>
+    <div class="celda purp">3</div>
+    <div class="celda coral">4</div>
+    <div class="celda amber">5</div>
+    <div class="celda cyan">6</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 2 -->
+<div class="desafio">
+  <h2>2 — Cuatro columnas, filas de 120px</h2>
+  <p>Ocho celdas en 4 columnas. Todas las filas miden exactamente 120px. Gap de 12px.</p>
+  <p class="pista">Pista: grid-auto-rows controla el alto de las filas generadas automáticamente.</p>
+  <div class="zona" id="d2">
+    <div class="celda verde">1</div>
+    <div class="celda azul">2</div>
+    <div class="celda purp">3</div>
+    <div class="celda coral">4</div>
+    <div class="celda amber">5</div>
+    <div class="celda cyan">6</div>
+    <div class="celda gris">7</div>
+    <div class="celda verde">8</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 3 -->
+<div class="desafio">
+  <h2>3 — El banner</h2>
+  <p>Tres columnas. La primera celda (roja) ocupa todo el ancho. Las demás, una columna cada una.</p>
+  <p class="pista">Pista: grid-column: span 3 en el hijo rojo. También funciona 1 / -1.</p>
+  <div class="zona" id="d3">
+    <div class="celda coral" id="d3-banner">Banner — ocupa las 3 columnas</div>
+    <div class="celda azul">2</div>
+    <div class="celda purp">3</div>
+    <div class="celda amber">4</div>
+    <div class="celda cyan">5</div>
+    <div class="celda gris">6</div>
+    <div class="celda verde">7</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 4 -->
+<div class="desafio">
+  <h2>4 — Sidebar fijo</h2>
+  <p>Dos columnas. La primera mide 220px fijos. La segunda ocupa el resto. Gap de 16px.</p>
+  <p class="pista">Pista: grid-template-columns: 220px 1fr — podés mezclar unidades fijas y fr.</p>
+  <div class="zona" id="d4" style="min-height: 200px">
+    <div class="celda oscuro" style="min-height: 180px">Sidebar — 220px</div>
+    <div class="celda azul" style="min-height: 180px">Contenido — el resto</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 5 -->
+<div class="desafio">
+  <h2>5 — Layout de página</h2>
+  <p>Header arriba en todo el ancho. Sidebar izquierda (220px). Main derecha (flexible). Footer abajo en todo el ancho. Gap de 12px.</p>
+  <p class="pista">Pista: grid-template-areas nombra zonas con strings. Los grid-area de los hijos ya están escritos en el CSS — solo te falta definir las áreas en el padre.</p>
+  <div class="zona" id="d5" style="min-height: 300px">
+    <div class="celda neutro" id="d5-header" style="min-height: 50px">header</div>
+    <div class="celda oscuro" id="d5-sidebar" style="min-height: 160px">sidebar</div>
+    <div class="celda azul" id="d5-main" style="min-height: 160px">main</div>
+    <div class="celda neutro" id="d5-footer" style="min-height: 50px">footer</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 6 -->
+<div class="desafio">
+  <h2>6 — Span de columnas y filas</h2>
+  <p>Tres columnas, filas de 100px. El rojo ocupa las 3 columnas. El azul oscuro ocupa 2 filas. Los demás se acomodan solos.</p>
+  <p class="pista">Pista: grid-column y grid-row funcionan igual — span N ocupa N celdas en esa dirección.</p>
+  <div class="zona" id="d6" style="min-height: 320px">
+    <div class="celda coral" id="d6-ancho">3 columnas</div>
+    <div class="celda oscuro" id="d6-alto">2 filas</div>
+    <div class="celda purp">3</div>
+    <div class="celda amber">4</div>
+    <div class="celda cyan">5</div>
+    <div class="celda gris">6</div>
+  </div>
+</div>
+
+<!-- BONUS -->
+<div class="desafio">
+  <h2>★ Bonus — Grid + Flexbox</h2>
+  <p>Grid de 3 columnas con gap de 20px. Dentro de cada celda el contenido centrado vertical y horizontalmente. Las celdas ya son flex — solo necesitan las propiedades correctas.</p>
+  <p class="pista">Pista: una celda de Grid puede ser al mismo tiempo un contenedor Flex. Este es el patrón más usado en la práctica.</p>
+  <div class="zona" id="bonus">
+    <div class="celda coral" id="b1" style="min-height:160px; flex-direction:column; gap:8px">
+      <strong style="font-size:28px">★</strong>
+      <span>Título</span>
+    </div>
+    <div class="celda azul" id="b2" style="min-height:160px; flex-direction:column; gap:8px">
+      <strong style="font-size:28px">◆</strong>
+      <span>Título</span>
+    </div>
+    <div class="celda verde" id="b3" style="min-height:160px; flex-direction:column; gap:8px">
+      <strong style="font-size:28px">●</strong>
+      <span>Título</span>
+    </div>
+    <div class="celda purp" id="b4" style="min-height:160px; flex-direction:column; gap:8px">
+      <strong style="font-size:28px">▲</strong>
+      <span>Título</span>
+    </div>
+    <div class="celda amber" id="b5" style="min-height:160px; flex-direction:column; gap:8px">
+      <strong style="font-size:28px">■</strong>
+      <span>Título</span>
+    </div>
+    <div class="celda cyan" id="b6" style="min-height:160px; flex-direction:column; gap:8px">
+      <strong style="font-size:28px">✦</strong>
+      <span>Título</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lab Flexbox</title>
+  <style>
+    /* estilos de presentación — no tocar */
+    body { font-family: Arial, sans-serif; padding: 24px; background: #f5f5f5; }
+    .desafio { background: white; border: 1px solid #ddd; border-radius: 8px; padding: 20px; margin-bottom: 32px; }
+    .desafio h2 { font-size: 16px; margin-bottom: 6px; }
+    .desafio p { font-size: 14px; color: #555; margin-bottom: 4px; }
+    .pista { font-size: 13px; color: #888; font-style: italic; margin-top: 8px; }
+    .zona { margin-top: 16px; background: #f0f0f0; padding: 12px; border-radius: 4px; }
+
+    /* Estilos de las cajas — no los tocar */
+    .caja { padding: 16px; border-radius: 4px; color: white; font-weight: bold; text-align: center; }
+    .azul   { background: #3B82F6; }
+    .verde  { background: #10B981; }
+    .amber  { background: #F59E0B; }
+    .purp   { background: #A855F7; }
+    .coral  { background: #F43F5E; }
+    .gris   { background: #64748B; }
+
+    /*TU CSS VA ACÁ ABAJO */
+
+    #d1 { }
+
+    #d2 { }
+    #d2-links { }
+
+    #d3 { }
+    #d3-medio { }
+
+    #d4 { }
+    #d4 .caja { }
+
+    #d5 { }
+    #d5-ultimo { }
+
+    #d6 { }
+
+    #d7 { }
+    #d7 .caja { }
+
+    #bonus { }
+    #bonus-especial { }
+
+  </style>
+</head>
+<body>
+
+<h1>Laboratorio — Flexbox</h1>
+<p>Escribí el CSS en la sección marcada arriba. No cambies el HTML.</p>
+
+<!-- DESAFÍO 1 -->
+<div class="desafio">
+  <h2>1 — Tres en fila</h2>
+  <p>Las cajas tienen que quedar en fila horizontal con 20px de espacio entre ellas.</p>
+  <p class="pista">Pista: display: flex va en el contenedor, no en las cajas.</p>
+  <div class="zona" id="d1">
+    <div class="caja azul">Caja 1</div>
+    <div class="caja verde">Caja 2</div>
+    <div class="caja amber">Caja 3</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 2 -->
+<div class="desafio">
+  <h2>2 — Nav</h2>
+  <p>Logo a la izquierda, links a la derecha, todo alineado al centro verticalmente.</p>
+  <p class="pista">Pista: d2-links también es un contenedor flex.</p>
+  <div class="zona" id="d2">
+    <div class="caja gris">Logo</div>
+    <div id="d2-links">
+      <div class="caja gris">Inicio</div>
+      <div class="caja gris">Servicios</div>
+      <div class="caja gris">Contacto</div>
+    </div>
+  </div>
+</div>
+
+<!-- DESAFÍO 3 -->
+<div class="desafio">
+  <h2>3 — La del medio ocupa el doble</h2>
+  <p>Las tres cajas llenan todo el ancho. La verde ocupa el doble que las otras dos.</p>
+  <p class="pista">Pista: la propiedad que controla cuánto ocupa cada hijo se llama flex.</p>
+  <div class="zona" id="d3">
+    <div class="caja azul">1</div>
+    <div class="caja verde" id="d3-medio">2 — el doble</div>
+    <div class="caja amber">3</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 4 -->
+<div class="desafio">
+  <h2>4 — Tarjetas que se reorganizan</h2>
+  <p>Las cajas tienen que bajar de fila solas cuando no entran. Cada una arranca en 180px.</p>
+  <p class="pista">Pista: flex-wrap: wrap + flex en los hijos. Achicá la ventana para verlo.</p>
+  <div class="zona" id="d4">
+    <div class="caja azul">1</div>
+    <div class="caja verde">2</div>
+    <div class="caja amber">3</div>
+    <div class="caja purp">4</div>
+    <div class="caja coral">5</div>
+    <div class="caja gris">6</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 5 -->
+<div class="desafio">
+  <h2>5 — El último va al final</h2>
+  <p>Los tres primeros agrupados a la izquierda. El rojo pegado a la derecha.</p>
+  <p class="pista">Pista: margin-left: auto en el hijo rojo empuja todo a la derecha.</p>
+  <div class="zona" id="d5">
+    <div class="caja gris">Inicio</div>
+    <div class="caja gris">Servicios</div>
+    <div class="caja gris">Nosotros</div>
+    <div class="caja coral" id="d5-ultimo">Salir</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 6 -->
+<div class="desafio">
+  <h2>6 — Centrado total</h2>
+  <p>La caja tiene que quedar en el centro exacto del contenedor. El contenedor ya tiene height: 280px.</p>
+  <p class="pista">Pista: justify-content y align-items en el contenedor.</p>
+  <div class="zona" id="d6" style="height: 280px">
+    <div class="caja azul" style="width: 160px">Centrado</div>
+  </div>
+</div>
+
+<!-- DESAFÍO 7 -->
+<div class="desafio">
+  <h2>7 — Columna centrada</h2>
+  <p>Las cajas apiladas verticalmente, centradas y con espacio igual entre ellas. El contenedor ya tiene height: 300px.</p>
+  <p class="pista">Pista: flex-direction cambia el eje principal, lo que invierte el rol de justify-content y align-items.</p>
+  <div class="zona" id="d7" style="height: 300px">
+    <div class="caja azul">Arriba</div>
+    <div class="caja verde">Medio</div>
+    <div class="caja coral">Abajo</div>
+  </div>
+</div>
+
+<!-- BONUS -->
+<div class="desafio">
+  <h2>Bonus — align-self</h2>
+  <p>Cinco cajas en fila, todas alineadas arriba. Solo la amarilla va abajo. No podés cambiar el align-items del contenedor.</p>
+  <p class="pista">Pista: align-self en el hijo sobreescribe el align-items del padre para ese elemento solo.</p>
+  <div class="zona" id="bonus" style="height: 200px; align-items: flex-start">
+    <div class="caja azul" style="height:60px">1</div>
+    <div class="caja verde" style="height:80px">2</div>
+    <div class="caja amber" id="bonus-especial" style="height:70px">3 </div>
+    <div class="caja purp" style="height:60px">4</div>
+    <div class="caja coral" style="height:90px">5</div>
+  </div>
+</div>
+
+</body>
+</html>

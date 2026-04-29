@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <title>Ejemplo — Formulario de contacto</title>
+    <style>
+
+    </style>
+  </head>
+  <body>
+
+    <h1>Contacto</h1>
+
+    <!--
+      method="GET" — los datos aparecen en la URL al enviar.
+      Ejemplo: ?nombre=Juan&email=juan@mail.com
+      Cuando tengamos PHP usaremos method="POST".
+    -->
+    <form action="" method="GET">
+
+      <!-- Campo de texto -->
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre"
+               placeholder="Ej: Juan Pérez" required>
+      </div>
+
+      <!-- Email -->
+      <div class="campo">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email"
+               placeholder="Ej: juan@mail.com" required>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="campo">
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono"
+               placeholder="Ej: 099 123 456">
+      </div>
+
+      <!-- Radio buttons en fieldset -->
+      <fieldset>
+        <legend>¿Cómo preferís que te contactemos?</legend>
+        <div class="opcion">
+          <input type="radio" id="por-email" name="contacto" value="email">
+          <label for="por-email">Email</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" id="por-tel" name="contacto" value="telefono">
+          <label for="por-tel">Teléfono</label>
+        </div>
+        <div class="opcion">
+          <input type="radio" id="por-whatsapp" name="contacto" value="whatsapp">
+          <label for="por-whatsapp">WhatsApp</label>
+        </div>
+      </fieldset>
+
+      <!-- Select -->
+      <div class="campo">
+        <label for="motivo">Motivo del contacto</label>
+        <select id="motivo" name="motivo">
+          <option value="">— Elegí una opción —</option>
+          <option value="consulta">Consulta general</option>
+          <option value="presupuesto">Pedir presupuesto</option>
+          <option value="soporte">Soporte técnico</option>
+          <option value="otro">Otro</option>
+        </select>
+      </div>
+
+      <!-- Textarea -->
+      <div class="campo">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5"
+                  placeholder="Escribí tu mensaje acá..." required></textarea>
+      </div>
+
+      <!-- Checkbox -->
+      <div class="checkbox">
+        <input type="checkbox" id="novedades" name="novedades" value="si">
+        <label for="novedades">Acepto recibir novedades por email</label>
+      </div>
+
+      <button type="submit">Enviar mensaje</button>
+
+    </form>
+
+    <p class="nota">
+      Enviá el formulario y mirá la URL — vas a ver los datos ahí.
+    </p>
+
+  </body>
+</html>

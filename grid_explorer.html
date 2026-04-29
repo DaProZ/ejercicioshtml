@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Grid Explorer — Programación Full Stack</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Courier New',monospace; background:#0F1923; color:#CBD5E1; height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+  .header { background:#1C2D3D; border-bottom:2px solid #10B981; padding:10px 20px; display:flex; align-items:center; gap:16px; flex-shrink:0; }
+  .header h1 { font-size:14px; font-weight:bold; color:#10B981; letter-spacing:2px; text-transform:uppercase; }
+  .badge { font-size:11px; background:#10B981; color:#0F1923; padding:2px 8px; border-radius:3px; font-weight:bold; }
+  .main { display:flex; flex:1; overflow:hidden; }
+  .panel-left { width:300px; flex-shrink:0; background:#162230; border-right:1px solid #1C2D3D; display:flex; flex-direction:column; overflow-y:auto; }
+  .section-title { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#64748B; padding:12px 16px 6px; border-bottom:1px solid #1C2D3D; }
+  .prop-group { padding:12px 16px; border-bottom:1px solid #1C2D3D; }
+  .prop-name { font-size:12px; color:#10B981; font-weight:bold; margin-bottom:8px; }
+  .btn-group { display:flex; flex-wrap:wrap; gap:4px; }
+  .btn { font-family:'Courier New',monospace; font-size:11px; padding:4px 10px; border:1px solid #1C2D3D; background:#0F1923; color:#94A3B8; cursor:pointer; border-radius:3px; transition:all .15s; }
+  .btn:hover { border-color:#10B981; color:#CBD5E1; }
+  .btn.active { background:#10B981; border-color:#10B981; color:#0F1923; font-weight:bold; }
+  .panel-right { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+  .split { flex:1; display:flex; overflow:hidden; }
+  .code-panel { width:50%; border-right:1px solid #1C2D3D; display:flex; flex-direction:column; overflow:hidden; }
+  .code-header { padding:8px 16px; font-size:10px; color:#64748B; letter-spacing:1px; text-transform:uppercase; background:#162230; border-bottom:1px solid #1C2D3D; flex-shrink:0; display:flex; align-items:center; gap:8px; }
+  .dot { width:8px; height:8px; border-radius:50%; }
+  .dot-r{background:#F43F5E;}.dot-a{background:#F59E0B;}.dot-g{background:#10B981;}
+  .code-body { flex:1; padding:16px; overflow-y:auto; font-size:12px; line-height:1.8; }
+  .code-line { white-space:pre-wrap; }
+  .c-sel{color:#F43F5E;}.c-prop{color:#06B6D4;}.c-val{color:#10B981;}.c-semi{color:#64748B;}.c-com{color:#3B4A5A;font-style:italic;}.c-tag{color:#A855F7;}.c-str{color:#10B981;}.c-txt{color:#64748B;}
+  .hl { background:#1C2D3D; border-left:3px solid #10B981; margin:0 -16px; padding:0 16px; padding-left:13px; }
+  .preview-panel { flex:1; display:flex; flex-direction:column; overflow:hidden; }
+  .preview-header { padding:8px 16px; font-size:10px; color:#64748B; letter-spacing:1px; text-transform:uppercase; background:#162230; border-bottom:1px solid #1C2D3D; flex-shrink:0; display:flex; align-items:center; justify-content:space-between; }
+  .preview-body { flex:1; padding:16px; overflow:hidden; display:flex; flex-direction:column; gap:10px; }
+  .demo-wrapper { background:#162230; border:1px dashed #10B981; border-radius:4px; padding:10px; flex:1; min-height:0; }
+  .demo-label { font-size:9px; color:#10B981; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+  #grid-container { width:100%; height:calc(100% - 24px); background:#0F1923; border-radius:3px; padding:8px; transition:all .3s; }
+  .grid-child { font-size:11px; font-weight:bold; font-family:'Courier New',monospace; border-radius:3px; display:flex; align-items:center; justify-content:center; min-height:32px; transition:all .3s; }
+  .grid-child:nth-child(1){background:#10B981;color:#0F1923;}
+  .grid-child:nth-child(2){background:#3B82F6;color:#fff;}
+  .grid-child:nth-child(3){background:#F59E0B;color:#0F1923;}
+  .grid-child:nth-child(4){background:#A855F7;color:#fff;}
+  .grid-child:nth-child(5){background:#F43F5E;color:#fff;}
+  .grid-child:nth-child(6){background:#06B6D4;color:#0F1923;}
+  .grid-child:nth-child(7){background:#10B981;color:#0F1923;opacity:.7;}
+  .grid-child:nth-child(8){background:#3B82F6;color:#fff;opacity:.7;}
+  .grid-child:nth-child(9){background:#F59E0B;color:#0F1923;opacity:.7;}
+  .prop-info { background:#162230; border:1px solid #1C2D3D; border-radius:4px; padding:10px 14px; font-size:11px; line-height:1.6; flex-shrink:0; }
+  .prop-info strong { color:#10B981; }
+  .presets { display:flex; gap:6px; flex-wrap:wrap; padding:10px 16px; border-bottom:1px solid #1C2D3D; }
+  .preset-btn { font-family:'Courier New',monospace; font-size:10px; padding:4px 10px; border:1px solid #1C2D3D; background:#0F1923; color:#64748B; cursor:pointer; border-radius:3px; transition:all .15s; }
+  .preset-btn:hover { border-color:#10B981; color:#10B981; }
+  .preset-btn.active { background:#10B981; border-color:#10B981; color:#0F1923; font-weight:bold; }
+  .cnt-ctrl { display:flex; align-items:center; gap:8px; padding:10px 16px; border-bottom:1px solid #1C2D3D; font-size:11px; }
+  .cnt-ctrl label { color:#64748B; }
+  .cnt-btn { width:22px; height:22px; background:#1C2D3D; border:1px solid #1C2D3D; color:#CBD5E1; cursor:pointer; border-radius:3px; font-size:14px; display:flex; align-items:center; justify-content:center; transition:all .15s; }
+  .cnt-btn:hover { background:#10B981; border-color:#10B981; color:#0F1923; }
+  .cnt-val { color:#CBD5E1; font-weight:bold; min-width:16px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Grid Explorer</h1>
+  <div class="badge">CSS</div>
+  <div style="font-size:11px;color:#64748B;margin-left:auto">Elegí una propiedad → ves el efecto en tiempo real</div>
+</div>
+<div class="main">
+  <div class="panel-left">
+    <div class="section-title">Ejemplos rápidos</div>
+    <div class="presets">
+      <button class="preset-btn" onclick="applyPreset('galeria')">galería</button>
+      <button class="preset-btn" onclick="applyPreset('layout')">layout página</button>
+      <button class="preset-btn" onclick="applyPreset('sidebar')">sidebar</button>
+      <button class="preset-btn" onclick="applyPreset('igual')">cols iguales</button>
+      <button class="preset-btn" onclick="applyPreset('mixto')">fijo + flex</button>
+    </div>
+    <div class="cnt-ctrl">
+      <label>Hijos:</label>
+      <button class="cnt-btn" onclick="changeChildren(-1)">−</button>
+      <span class="cnt-val" id="cnt">6</span>
+      <button class="cnt-btn" onclick="changeChildren(1)">+</button>
+      <span style="color:#64748B;font-size:10px;margin-left:4px">(máx 9)</span>
+    </div>
+    <div class="section-title">🟦 Propiedades del PADRE</div>
+    <div class="prop-group">
+      <div class="prop-name">grid-template-columns</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('cols','repeat(3, 1fr)',this)">repeat(3, 1fr)</button>
+        <button class="btn" onclick="setProp('cols','repeat(2, 1fr)',this)">repeat(2, 1fr)</button>
+        <button class="btn" onclick="setProp('cols','repeat(4, 1fr)',this)">repeat(4, 1fr)</button>
+        <button class="btn" onclick="setProp('cols','1fr 2fr',this)">1fr 2fr</button>
+        <button class="btn" onclick="setProp('cols','200px 1fr',this)">200px 1fr</button>
+        <button class="btn" onclick="setProp('cols','1fr 1fr 1fr',this)">1fr 1fr 1fr</button>
+      </div>
+    </div>
+    <div class="prop-group">
+      <div class="prop-name">grid-auto-rows</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('rows','auto',this)">auto</button>
+        <button class="btn" onclick="setProp('rows','80px',this)">80px</button>
+        <button class="btn" onclick="setProp('rows','120px',this)">120px</button>
+        <button class="btn" onclick="setProp('rows','1fr',this)">1fr</button>
+      </div>
+    </div>
+    <div class="prop-group">
+      <div class="prop-name">gap</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('gap','0px',this)">0px</button>
+        <button class="btn" onclick="setProp('gap','8px',this)">8px</button>
+        <button class="btn" onclick="setProp('gap','16px',this)">16px</button>
+        <button class="btn" onclick="setProp('gap','24px',this)">24px</button>
+      </div>
+    </div>
+    <div class="section-title">🟩 Propiedades del HIJO 1</div>
+    <div class="prop-group">
+      <div class="prop-name">grid-column (hijo 1)</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setChild('col','auto',this)">auto</button>
+        <button class="btn" onclick="setChild('col','span 2',this)">span 2</button>
+        <button class="btn" onclick="setChild('col','span 3',this)">span 3</button>
+        <button class="btn" onclick="setChild('col','1 / 3',this)">1 / 3</button>
+        <button class="btn" onclick="setChild('col','1 / -1',this)">1 / -1 (todo)</button>
+      </div>
+    </div>
+    <div class="prop-group">
+      <div class="prop-name">grid-row (hijo 1)</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setChild('row','auto',this)">auto</button>
+        <button class="btn" onclick="setChild('row','span 2',this)">span 2</button>
+        <button class="btn" onclick="setChild('row','span 3',this)">span 3</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel-right">
+    <div class="split">
+      <div class="code-panel">
+        <div class="code-header">
+          <div class="dot dot-r"></div><div class="dot dot-a"></div><div class="dot dot-g"></div>
+          <span style="margin-left:6px">estilos.css</span>
+        </div>
+        <div class="code-body" id="code"></div>
+      </div>
+      <div class="preview-panel">
+        <div class="preview-header">
+          <span>Vista previa</span>
+          <span id="plabel" style="color:#10B981;font-size:10px"></span>
+        </div>
+        <div class="preview-body">
+          <div class="demo-wrapper">
+            <div class="demo-label">.contenedor — el PADRE</div>
+            <div id="grid-container"></div>
+          </div>
+          <div class="prop-info" id="info">Hacé click en cualquier valor del panel izquierdo para ver qué cambia.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+var state={cols:'repeat(3, 1fr)',rows:'auto',gap:'0px',childCol:'auto',childRow:'auto',count:6,last:null};
+var descs={
+  cols:{'repeat(3, 1fr)':'3 columnas iguales. fr = fracción del espacio disponible. Cada columna ocupa un tercio.','repeat(2, 1fr)':'2 columnas iguales. Cada una ocupa la mitad del ancho disponible.','repeat(4, 1fr)':'4 columnas iguales. Cada una ocupa un cuarto del ancho disponible.','1fr 2fr':'La segunda columna ocupa el doble que la primera. Los fr se distribuyen proporcionalmente.','200px 1fr':'Primera columna fija de 200px (sidebar), segunda flexible que ocupa el resto.','1fr 1fr 1fr':'3 columnas iguales — equivalente a repeat(3, 1fr) escrito explícitamente.'},
+  rows:{'auto':'Las filas se adaptan al contenido. Valor por defecto.','80px':'Todas las filas miden 80px de alto.','120px':'Todas las filas miden 120px de alto.','1fr':'Las filas distribuyen el espacio vertical en partes iguales.'},
+  gap:{'0px':'Sin espacio entre celdas.','8px':'Espacio pequeño.','16px':'Espacio estándar — el más usado.','24px':'Espacio generoso.'},
+  childCol:{'auto':'El hijo 1 ocupa una sola celda en la columna que le toca.','span 2':'El hijo 1 ocupa 2 columnas desde donde está.','span 3':'El hijo 1 ocupa 3 columnas — todo el ancho en una grilla de 3.','1 / 3':'Desde la línea 1 hasta la línea 3 — ocupa 2 columnas.','1 / -1':'Desde la primera línea hasta la última — ocupa todas las columnas.'},
+  childRow:{'auto':'El hijo 1 ocupa una sola fila.','span 2':'El hijo 1 ocupa 2 filas desde donde está.','span 3':'El hijo 1 ocupa 3 filas.'},
+};
+function applyStyle(){
+  var c=document.getElementById('grid-container');
+  c.style.display='grid';c.style.gridTemplateColumns=state.cols;c.style.gridAutoRows=state.rows;c.style.gap=state.gap;
+  c.querySelectorAll('.grid-child').forEach(function(ch,i){
+    if(i===0){ch.style.gridColumn=state.childCol;ch.style.gridRow=state.childRow;}
+    else{ch.style.gridColumn='';ch.style.gridRow='';}
+  });
+  updateCode();updateInfo();
+}
+function setProp(prop,val,btn){state[prop]=val;state.last=prop;btn.parentNode.querySelectorAll('.btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});applyStyle();}
+function setChild(prop,val,btn){if(prop==='col'){state.childCol=val;state.last='childCol';}if(prop==='row'){state.childRow=val;state.last='childRow';}btn.parentNode.querySelectorAll('.btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});applyStyle();}
+function changeChildren(d){var n=state.count+d;if(n<1||n>9)return;state.count=n;document.getElementById('cnt').textContent=n;buildChildren();applyStyle();}
+function buildChildren(){var c=document.getElementById('grid-container');c.innerHTML='';for(var i=0;i<state.count;i++){var d=document.createElement('div');d.className='grid-child';d.textContent=i+1;c.appendChild(d);}}
+function line(cls,txt,hl){return '<div class="code-line'+(hl?' hl':'')+'"><span class="'+cls+'">'+txt+'</span></div>';}
+function propLine(prop,val,hl){return '<div class="code-line'+(hl?' hl':'')+'"><span class="c-prop">  '+prop+'</span><span class="c-semi">: </span><span class="c-val">'+val+'</span><span class="c-semi">;</span></div>';}
+function updateCode(){
+  var L=state.last,html='';
+  html+=line('c-com','/* HTML */');
+  html+=line('c-tag','&lt;div class=<span class="c-str">"contenedor"</span>&gt;');
+  for(var i=1;i<=state.count;i++){html+='<div class="code-line"><span class="c-tag">  &lt;div class=<span class="c-str">"item"</span>&gt;</span><span class="c-txt">'+i+'</span><span class="c-tag">&lt;/div&gt;</span></div>';}
+  html+=line('c-tag','&lt;/div&gt;');
+  html+=line('c-com','');html+=line('c-com','/* CSS — el PADRE */');html+=line('c-sel','.contenedor {');
+  html+=propLine('display','grid',false);
+  html+=propLine('grid-template-columns',state.cols,L==='cols');
+  html+=propLine('grid-auto-rows',state.rows,L==='rows');
+  html+=propLine('gap',state.gap,L==='gap');
+  html+=line('c-sel','}');
+  if(state.childCol!=='auto'||state.childRow!=='auto'){
+    html+=line('c-com','');html+=line('c-com','/* CSS — solo el hijo 1 */');html+=line('c-sel','.item:first-child {');
+    if(state.childCol!=='auto')html+=propLine('grid-column',state.childCol,L==='childCol');
+    if(state.childRow!=='auto')html+=propLine('grid-row',state.childRow,L==='childRow');
+    html+=line('c-sel','}');
+  }
+  document.getElementById('code').innerHTML=html;
+}
+function updateInfo(){
+  var L=state.last;if(!L)return;
+  var val,desc;
+  if(L==='cols'){val=state.cols;desc=descs.cols[val]||'';}
+  if(L==='rows'){val=state.rows;desc=descs.rows[val]||'';}
+  if(L==='gap'){val=state.gap;desc=descs.gap[val]||'';}
+  if(L==='childCol'){val=state.childCol;desc=descs.childCol[val]||'';}
+  if(L==='childRow'){val=state.childRow;desc=descs.childRow[val]||'';}
+  var name={cols:'grid-template-columns',rows:'grid-auto-rows',gap:'gap',childCol:'grid-column (hijo 1)',childRow:'grid-row (hijo 1)'}[L];
+  document.getElementById('info').innerHTML='<strong>'+name+': '+val+'</strong> — '+desc;
+}
+var presets={
+  galeria:{cols:'repeat(3, 1fr)',rows:'120px',gap:'16px',childCol:'span 3',childRow:'auto',count:6,label:'Galería con elemento destacado'},
+  layout:{cols:'1fr',rows:'auto',gap:'0px',childCol:'auto',childRow:'auto',count:3,label:'Layout de página (1 columna)'},
+  sidebar:{cols:'200px 1fr',rows:'auto',gap:'16px',childCol:'auto',childRow:'auto',count:6,label:'Sidebar fijo + contenido flexible'},
+  igual:{cols:'repeat(4, 1fr)',rows:'auto',gap:'12px',childCol:'auto',childRow:'auto',count:8,label:'4 columnas iguales'},
+  mixto:{cols:'1fr 2fr',rows:'80px',gap:'8px',childCol:'auto',childRow:'auto',count:6,label:'Columna pequeña + columna grande'},
+};
+function applyPreset(name){
+  var p=presets[name];Object.assign(state,p);state.last=null;
+  syncAll();
+  document.querySelectorAll('.preset-btn').forEach(function(b){b.classList.remove('active');});
+  document.querySelectorAll('.preset-btn').forEach(function(b){if(b.getAttribute('onclick').includes("'"+name+"'"))b.classList.add('active');});
+  document.getElementById('plabel').textContent=p.label;
+  document.getElementById('cnt').textContent=state.count;
+  document.getElementById('info').innerHTML='<strong>'+p.label+'</strong> — preset aplicado. Modificá cualquier propiedad.';
+  buildChildren();applyStyle();
+}
+function syncAll(){syncGroup('cols',state.cols,'setProp');syncGroup('rows',state.rows,'setProp');syncGroup('gap',state.gap,'setProp');syncGroup('col',state.childCol,'setChild');syncGroup('row',state.childRow,'setChild');}
+function syncGroup(key,val,fn){document.querySelectorAll('.btn').forEach(function(b){var oc=b.getAttribute('onclick')||'';if(!oc.includes(fn))return;if(!oc.includes("'"+key+"'"))return;b.classList.remove('active');if(oc.includes("'"+val+"'"))b.classList.add('active');});}
+buildChildren();applyStyle();
+</script>
+</body>
+</html>

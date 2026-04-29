@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flexbox Explorer — Programación Full Stack</title>
+<style>
+  * { 
+    margin: 0; 
+    padding: 0;
+    box-sizing: border-box;
+   }
+
+  body {
+    font-family: 'Courier New', monospace;
+    background: #0F1923;
+    color: #CBD5E1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .header {
+    background: #1C2D3D;
+    border-bottom: 2px solid #3B82F6;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .header h1 { font-size: 14px; font-weight: bold; color: #3B82F6; letter-spacing: 2px; text-transform: uppercase; }
+  .badge { font-size: 11px; background: #3B82F6; color: #0F1923; padding: 2px 8px; border-radius: 3px; font-weight: bold; }
+
+  .main { display: flex; flex: 1; overflow: hidden; }
+
+  .panel-left {
+    width: 300px;
+    flex-shrink: 0;
+    background: #162230;
+    border-right: 1px solid #1C2D3D;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .section-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #64748B;
+    padding: 12px 16px 6px;
+    border-bottom: 1px solid #1C2D3D;
+  }
+
+  .prop-group { padding: 12px 16px; border-bottom: 1px solid #1C2D3D; }
+  .prop-name { font-size: 12px; color: #F43F5E; font-weight: bold; margin-bottom: 8px; }
+  .prop-label { font-size: 11px; color: #64748B; margin-bottom: 6px; }
+  .prop-label span { font-size: 10px; color: #3B82F6; background: #1C2D3D; padding: 1px 5px; border-radius: 2px; }
+
+  .btn-group { display: flex; flex-wrap: wrap; gap: 4px; }
+  .btn {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid #1C2D3D;
+    background: #0F1923;
+    color: #94A3B8;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: #3B82F6; color: #CBD5E1; }
+  .btn.active { background: #3B82F6; border-color: #3B82F6; color: #0F1923; font-weight: bold; }
+
+  .panel-right { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+
+  .split { flex: 1; display: flex; overflow: hidden; }
+
+  .code-panel { width: 50%; border-right: 1px solid #1C2D3D; display: flex; flex-direction: column; overflow: hidden; }
+  .code-header {
+    padding: 8px 16px;
+    font-size: 10px;
+    color: #64748B;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #162230;
+    border-bottom: 1px solid #1C2D3D;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-red { background: #F43F5E; }
+  .dot-amber { background: #F59E0B; }
+  .dot-green { background: #10B981; }
+  .code-body { flex: 1; padding: 16px; overflow-y: auto; font-size: 12px; line-height: 1.8; }
+  .code-line { white-space: pre; }
+  .c-selector { color: #F43F5E; }
+  .c-brace { color: #CBD5E1; }
+  .c-prop { color: #06B6D4; }
+  .c-colon { color: #64748B; }
+  .c-val { color: #10B981; }
+  .c-semi { color: #64748B; }
+  .c-comment { color: #3B4A5A; font-style: italic; }
+  .c-tag { color: #A855F7; }
+  .c-str { color: #10B981; }
+  .c-text { color: #64748B; }
+  .highlight-line {
+    background: #1C2D3D;
+    border-left: 3px solid #3B82F6;
+    margin: 0 -16px;
+    padding: 0 16px;
+    padding-left: 13px;
+  }
+
+  .preview-panel { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .preview-header {
+    padding: 8px 16px;
+    font-size: 10px;
+    color: #64748B;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: #162230;
+    border-bottom: 1px solid #1C2D3D;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .preview-body { flex: 1; padding: 20px; overflow: hidden; display: flex; flex-direction: column; gap: 12px; }
+
+  .demo-wrapper {
+    background: #162230;
+    border: 1px dashed #3B82F6;
+    border-radius: 4px;
+    padding: 12px;
+    flex: 1;
+    min-height: 0;
+  }
+  .demo-label { font-size: 9px; color: #3B82F6; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+
+  #flex-container {
+    width: 100%;
+    height: calc(100% - 24px);
+    background: #0F1923;
+    border-radius: 3px;
+    padding: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .flex-child {
+    background: #3B82F6;
+    color: #0F1923;
+    font-size: 11px;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 12px 16px;
+    transition: all 0.3s ease;
+  }
+  .flex-child:nth-child(2) { background: #10B981; }
+  .flex-child:nth-child(3) { background: #F59E0B; color: #0F1923; }
+  .flex-child:nth-child(4) { background: #A855F7; }
+  .flex-child:nth-child(5) { background: #F43F5E; }
+
+  .prop-info {
+    background: #162230;
+    border: 1px solid #1C2D3D;
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 11px;
+    line-height: 1.6;
+    flex-shrink: 0;
+  }
+  .prop-info strong { color: #3B82F6; }
+
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 16px; border-bottom: 1px solid #1C2D3D; }
+  .preset-btn {
+    font-family: 'Courier New', monospace;
+    font-size: 10px;
+    padding: 4px 10px;
+    border: 1px solid #1C2D3D;
+    background: #0F1923;
+    color: #64748B;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .preset-btn:hover { border-color: #A855F7; color: #A855F7; }
+  .preset-btn.active { background: #A855F7; border-color: #A855F7; color: #0F1923; font-weight: bold; }
+
+  .children-control { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 1px solid #1C2D3D; font-size: 11px; }
+  .children-control label { color: #64748B; }
+  .cnt-btn {
+    width: 22px; height: 22px;
+    background: #1C2D3D; border: 1px solid #1C2D3D;
+    color: #CBD5E1; cursor: pointer; border-radius: 3px;
+    font-size: 14px; display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .cnt-btn:hover { background: #3B82F6; border-color: #3B82F6; color: #0F1923; }
+  .cnt-val { color: #CBD5E1; font-weight: bold; min-width: 16px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Flexbox Explorer</h1>
+  <div class="badge">CSS</div>
+  <div style="font-size:11px;color:#64748B;margin-left:auto">Elegí una propiedad → ves el efecto en tiempo real</div>
+</div>
+
+<div class="main">
+  <div class="panel-left">
+
+    <div class="section-title">Ejemplos rápidos</div>
+    <div class="presets">
+      <button class="preset-btn" onclick="applyPreset('nav')">nav</button>
+      <button class="preset-btn" onclick="applyPreset('centrado')">centrado</button>
+      <button class="preset-btn" onclick="applyPreset('tarjetas')">tarjetas</button>
+      <button class="preset-btn" onclick="applyPreset('columnas')">columnas</button>
+      <button class="preset-btn" onclick="applyPreset('hero')">hero</button>
+    </div>
+
+    <div class="children-control">
+      <label>Hijos:</label>
+      <button class="cnt-btn" onclick="changeChildren(-1)">−</button>
+      <span class="cnt-val" id="children-count">3</span>
+      <button class="cnt-btn" onclick="changeChildren(1)">+</button>
+      <span style="color:#64748B;font-size:10px;margin-left:4px">(máx 5)</span>
+    </div>
+
+    <div class="section-title">🟦 Propiedades del PADRE</div>
+
+    <div class="prop-group">
+      <div class="prop-name">flex-direction</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('flexDirection','row',this)">row</button>
+        <button class="btn" onclick="setProp('flexDirection','column',this)">column</button>
+        <button class="btn" onclick="setProp('flexDirection','row-reverse',this)">row-reverse</button>
+        <button class="btn" onclick="setProp('flexDirection','column-reverse',this)">column-reverse</button>
+      </div>
+    </div>
+
+    <div class="prop-group">
+      <div class="prop-name">justify-content</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('justifyContent','flex-start',this)">flex-start</button>
+        <button class="btn" onclick="setProp('justifyContent','flex-end',this)">flex-end</button>
+        <button class="btn" onclick="setProp('justifyContent','center',this)">center</button>
+        <button class="btn" onclick="setProp('justifyContent','space-between',this)">space-between</button>
+        <button class="btn" onclick="setProp('justifyContent','space-around',this)">space-around</button>
+        <button class="btn" onclick="setProp('justifyContent','space-evenly',this)">space-evenly</button>
+      </div>
+    </div>
+
+    <div class="prop-group">
+      <div class="prop-name">align-items</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('alignItems','stretch',this)">stretch</button>
+        <button class="btn" onclick="setProp('alignItems','flex-start',this)">flex-start</button>
+        <button class="btn" onclick="setProp('alignItems','flex-end',this)">flex-end</button>
+        <button class="btn" onclick="setProp('alignItems','center',this)">center</button>
+      </div>
+    </div>
+
+    <div class="prop-group">
+      <div class="prop-name">flex-wrap</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('flexWrap','nowrap',this)">nowrap</button>
+        <button class="btn" onclick="setProp('flexWrap','wrap',this)">wrap</button>
+        <button class="btn" onclick="setProp('flexWrap','wrap-reverse',this)">wrap-reverse</button>
+      </div>
+    </div>
+
+    <div class="prop-group">
+      <div class="prop-name">gap</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setProp('gap','0px',this)">0px</button>
+        <button class="btn" onclick="setProp('gap','8px',this)">8px</button>
+        <button class="btn" onclick="setProp('gap','16px',this)">16px</button>
+        <button class="btn" onclick="setProp('gap','24px',this)">24px</button>
+        <button class="btn" onclick="setProp('gap','40px',this)">40px</button>
+      </div>
+    </div>
+
+    <div class="section-title">🟩 Propiedades de los HIJOS</div>
+
+    <div class="prop-group">
+      <div class="prop-label">Aplica a <span>todos los hijos</span></div>
+      <div class="prop-name">flex</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setChildProp('flex','0 0 auto',this)">0 0 auto</button>
+        <button class="btn" onclick="setChildProp('flex','1',this)">1</button>
+        <button class="btn" onclick="setChildProp('flex','2',this)">2</button>
+        <button class="btn" onclick="setChildProp('flex','0 0 80px',this)">0 0 80px</button>
+        <button class="btn" onclick="setChildProp('flex','1 1 100px',this)">1 1 100px</button>
+      </div>
+    </div>
+
+    <div class="prop-group">
+      <div class="prop-name">align-self (hijo 1)</div>
+      <div class="btn-group">
+        <button class="btn active" onclick="setFirstChildProp('alignSelf','auto',this)">auto</button>
+        <button class="btn" onclick="setFirstChildProp('alignSelf','flex-start',this)">flex-start</button>
+        <button class="btn" onclick="setFirstChildProp('alignSelf','flex-end',this)">flex-end</button>
+        <button class="btn" onclick="setFirstChildProp('alignSelf','center',this)">center</button>
+        <button class="btn" onclick="setFirstChildProp('alignSelf','stretch',this)">stretch</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="panel-right">
+    <div class="split">
+
+      <div class="code-panel">
+        <div class="code-header">
+          <div class="dot dot-red"></div>
+          <div class="dot dot-amber"></div>
+          <div class="dot dot-green"></div>
+          <span style="margin-left:6px">estilos.css</span>
+        </div>
+        <div class="code-body" id="code-display"></div>
+      </div>
+
+      <div class="preview-panel">
+        <div class="preview-header">
+          <span>Vista previa</span>
+          <span id="preview-label" style="color:#10B981;font-size:10px"></span>
+        </div>
+        <div class="preview-body">
+          <div class="demo-wrapper">
+            <div class="demo-label">.contenedor — el PADRE</div>
+            <div id="flex-container"></div>
+          </div>
+          <div class="prop-info" id="prop-info">
+            Hacé click en cualquier valor del panel izquierdo para ver qué cambia.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  var state = {
+    flexDirection:'row', justifyContent:'flex-start', alignItems:'stretch',
+    flexWrap:'nowrap', gap:'0px', childFlex:'0 0 auto', firstAlignSelf:'auto',
+    childCount:3, lastChanged:null,
+  };
+
+  var descriptions = {
+    flexDirection: {
+      'row':            'Los hijos se colocan en fila, de izquierda a derecha. Es el valor por defecto.',
+      'column':         'Los hijos se colocan en columna, de arriba hacia abajo.',
+      'row-reverse':    'Fila pero al revés — de derecha a izquierda.',
+      'column-reverse': 'Columna pero al revés — de abajo hacia arriba.',
+    },
+    justifyContent: {
+      'flex-start':   'Los hijos se agrupan al inicio del eje principal.',
+      'flex-end':     'Los hijos se agrupan al final del eje principal.',
+      'center':       'Los hijos se centran en el eje principal.',
+      'space-between':'El primero al inicio, el último al final, el espacio se distribuye entre ellos. Ideal para nav.',
+      'space-around': 'Cada hijo tiene el mismo espacio a sus lados.',
+      'space-evenly': 'El espacio entre todos los hijos y los bordes es exactamente igual.',
+    },
+    alignItems: {
+      'stretch':    'Los hijos se estiran para llenar todo el alto del contenedor. Valor por defecto.',
+      'flex-start': 'Los hijos se alinean al inicio del eje cruzado (arriba en row).',
+      'flex-end':   'Los hijos se alinean al final del eje cruzado (abajo en row).',
+      'center':     'Los hijos se centran en el eje cruzado. Con justify-content: center → centrado total.',
+    },
+    flexWrap: {
+      'nowrap':       'Todos los hijos en una sola línea aunque no entren.',
+      'wrap':         'Si los hijos no entran, bajan a la línea siguiente. Esencial para tarjetas responsivas.',
+      'wrap-reverse': 'Igual que wrap pero las líneas se apilan al revés.',
+    },
+    gap: {
+      '0px':'Sin espacio entre hijos.',
+      '8px':'Espacio pequeño — útil para botones agrupados.',
+      '16px':'Espacio estándar — el más usado en la práctica.',
+      '24px':'Espacio generoso — ideal para secciones.',
+      '40px':'Espacio amplio — separa elementos de forma clara.',
+    },
+    childFlex: {
+      '0 0 auto':  'No crece, no se achica. Ocupa solo lo que su contenido necesita. (por defecto)',
+      '1':         'Todos los hijos crecen igual para llenar el espacio disponible. Columnas iguales.',
+      '2':         'Este hijo crece el doble que los que tienen flex: 1.',
+      '0 0 80px':  'Tamaño fijo de 80px. No crece ni se achica.',
+      '1 1 100px': 'Empieza en 100px, crece si hay espacio, se achica si no. Tarjetas responsivas.',
+    },
+    firstAlignSelf: {
+      'auto':      'El hijo 1 sigue el align-items del padre. Sin efecto propio.',
+      'flex-start':'El hijo 1 se va al inicio aunque los demás estén en otro lugar.',
+      'flex-end':  'El hijo 1 se va al final aunque los demás estén en otro lugar.',
+      'center':    'El hijo 1 se centra individualmente.',
+      'stretch':   'El hijo 1 se estira para llenar el alto.',
+    },
+  };
+
+  function applyStyle() {
+    var c = document.getElementById('flex-container');
+    c.style.display        = 'flex';
+    c.style.flexDirection  = state.flexDirection;
+    c.style.justifyContent = state.justifyContent;
+    c.style.alignItems     = state.alignItems;
+    c.style.flexWrap       = state.flexWrap;
+    c.style.gap            = state.gap;
+    c.querySelectorAll('.flex-child').forEach(function(ch, i) {
+      ch.style.flex = state.childFlex;
+      ch.style.alignSelf = i === 0 ? state.firstAlignSelf : 'auto';
+    });
+    updateCode();
+    updateInfo();
+  }
+
+  function setProp(prop, val, btn) {
+    state[prop] = val; state.lastChanged = prop;
+    btn.parentNode.querySelectorAll('.btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('active'); });
+    applyStyle();
+  }
+
+  function setChildProp(prop, val, btn) {
+    state.childFlex = val; state.lastChanged = 'childFlex';
+    btn.parentNode.querySelectorAll('.btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('active'); });
+    applyStyle();
+  }
+
+  function setFirstChildProp(prop, val, btn) {
+    state.firstAlignSelf = val; state.lastChanged = 'firstAlignSelf';
+    btn.parentNode.querySelectorAll('.btn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('active'); });
+    applyStyle();
+  }
+
+  function changeChildren(delta) {
+    var n = state.childCount + delta;
+    if (n < 1 || n > 5) return;
+    state.childCount = n;
+    document.getElementById('children-count').textContent = n;
+    buildChildren();
+    applyStyle();
+  }
+
+  function buildChildren() {
+    var c = document.getElementById('flex-container');
+    c.innerHTML = '';
+    for (var i = 0; i < state.childCount; i++) {
+      var d = document.createElement('div');
+      d.className = 'flex-child';
+      d.textContent = i + 1;
+      c.appendChild(d);
+    }
+  }
+
+  function updateCode() {
+    var changed = state.lastChanged;
+    var html = '';
+
+    function line(cls, text, highlight) {
+      var wrap = highlight ? 'code-line highlight-line' : 'code-line';
+      html += '<div class="'+wrap+'"><span class="'+cls+'">'+text+'</span></div>';
+    }
+    function propLine(prop, val, highlight) {
+      var wrap = highlight ? 'code-line highlight-line' : 'code-line';
+      html += '<div class="'+wrap+'">'+
+        '<span class="c-prop">  '+prop+'</span>'+
+        '<span class="c-colon">: </span>'+
+        '<span class="c-val">'+val+'</span>'+
+        '<span class="c-semi">;</span>'+
+      '</div>';
+    }
+
+    line('c-comment','/* HTML */');
+    line('c-tag','&lt;div class=<span class="c-str">"contenedor"</span>&gt;');
+    for (var i = 1; i <= state.childCount; i++) {
+      html += '<div class="code-line"><span class="c-tag">  &lt;div class=<span class="c-str">"hijo"</span>&gt;</span><span class="c-text">Hijo '+i+'</span><span class="c-tag">&lt;/div&gt;</span></div>';
+    }
+    line('c-tag','&lt;/div&gt;');
+    line('c-comment','');
+    line('c-comment','/* CSS — el PADRE */');
+    line('c-selector','.contenedor {');
+    propLine('display',        'flex',                  false);
+    propLine('flex-direction', state.flexDirection,     changed==='flexDirection');
+    propLine('justify-content',state.justifyContent,    changed==='justifyContent');
+    propLine('align-items',    state.alignItems,        changed==='alignItems');
+    propLine('flex-wrap',      state.flexWrap,          changed==='flexWrap');
+    propLine('gap',            state.gap,               changed==='gap');
+    line('c-brace','}');
+    line('c-comment','');
+    line('c-comment','/* CSS — todos los HIJOS */');
+    line('c-selector','.hijo {');
+    propLine('flex', state.childFlex, changed==='childFlex');
+    line('c-brace','}');
+
+    if (state.firstAlignSelf !== 'auto') {
+      line('c-comment','');
+      line('c-comment','/* CSS — solo el hijo 1 */');
+      line('c-selector','.hijo:first-child {');
+      propLine('align-self', state.firstAlignSelf, changed==='firstAlignSelf');
+      line('c-brace','}');
+    }
+
+    document.getElementById('code-display').innerHTML = html;
+  }
+
+  function updateInfo() {
+    var changed = state.lastChanged;
+    if (!changed) return;
+    var val, desc, name;
+    if (changed==='flexDirection')   { val=state.flexDirection;   desc=descriptions.flexDirection[val];   name='flex-direction'; }
+    if (changed==='justifyContent')  { val=state.justifyContent;  desc=descriptions.justifyContent[val];  name='justify-content'; }
+    if (changed==='alignItems')      { val=state.alignItems;      desc=descriptions.alignItems[val];      name='align-items'; }
+    if (changed==='flexWrap')        { val=state.flexWrap;        desc=descriptions.flexWrap[val];        name='flex-wrap'; }
+    if (changed==='gap')             { val=state.gap;             desc=descriptions.gap[val];             name='gap'; }
+    if (changed==='childFlex')       { val=state.childFlex;       desc=descriptions.childFlex[val];       name='flex (hijo)'; }
+    if (changed==='firstAlignSelf')  { val=state.firstAlignSelf;  desc=descriptions.firstAlignSelf[val];  name='align-self (hijo 1)'; }
+    document.getElementById('prop-info').innerHTML = '<strong>'+name+': '+val+'</strong> — '+desc;
+  }
+
+  var presets = {
+    nav:      { flexDirection:'row',    justifyContent:'space-between', alignItems:'center',  flexWrap:'nowrap', gap:'0px',  childFlex:'0 0 auto', firstAlignSelf:'auto', childCount:2, label:'Nav: logo izq + links der' },
+    centrado: { flexDirection:'row',    justifyContent:'center',        alignItems:'center',  flexWrap:'nowrap', gap:'0px',  childFlex:'0 0 auto', firstAlignSelf:'auto', childCount:1, label:'Centrado total' },
+    tarjetas: { flexDirection:'row',    justifyContent:'flex-start',    alignItems:'stretch', flexWrap:'wrap',   gap:'16px', childFlex:'1 1 100px',firstAlignSelf:'auto', childCount:5, label:'Tarjetas responsivas' },
+    columnas: { flexDirection:'row',    justifyContent:'flex-start',    alignItems:'stretch', flexWrap:'nowrap', gap:'16px', childFlex:'1',        firstAlignSelf:'auto', childCount:3, label:'Columnas iguales' },
+    hero:     { flexDirection:'column', justifyContent:'center',        alignItems:'center',  flexWrap:'nowrap', gap:'16px', childFlex:'0 0 auto', firstAlignSelf:'auto', childCount:3, label:'Hero en columna centrada' },
+  };
+
+  function applyPreset(name) {
+    var p = presets[name];
+    Object.assign(state, p); state.lastChanged = null;
+    syncAll();
+    document.querySelectorAll('.preset-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelectorAll('.preset-btn').forEach(function(b){
+      if (b.getAttribute('onclick').includes("'"+name+"'")) b.classList.add('active');
+    });
+    document.getElementById('children-count').textContent = state.childCount;
+    document.getElementById('preview-label').textContent = p.label;
+    document.getElementById('prop-info').innerHTML = '<strong>'+p.label+'</strong> — preset aplicado. Modificá cualquier propiedad para ver cómo cambia.';
+    buildChildren();
+    applyStyle();
+  }
+
+  function syncAll() {
+    syncGroup('flexDirection',  state.flexDirection,  'setProp');
+    syncGroup('justifyContent', state.justifyContent, 'setProp');
+    syncGroup('alignItems',     state.alignItems,     'setProp');
+    syncGroup('flexWrap',       state.flexWrap,       'setProp');
+    syncGroup('gap',            state.gap,            'setProp');
+    syncGroup(null,             state.childFlex,      'setChildProp');
+    syncGroup(null,             state.firstAlignSelf, 'setFirstChildProp');
+  }
+
+  function syncGroup(propKey, val, fn) {
+    document.querySelectorAll('.btn').forEach(function(b) {
+      var oc = b.getAttribute('onclick') || '';
+      if (!oc.includes(fn)) return;
+      if (propKey && !oc.includes("'"+propKey+"'")) return;
+      b.classList.remove('active');
+      if (oc.includes("'"+val+"'")) b.classList.add('active');
+    });
+  }
+
+  buildChildren();
+  applyStyle();
+</script>
+</body>
+</html>
